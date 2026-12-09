@@ -33,6 +33,8 @@ Ce dépôt contient une petite boutique avec **10 problèmes volontaires** et
 ```bash
 composer install
 docker compose up -d          # worker sur :8080, classique sur :8081
+# port déjà pris ? WORKER_PORT=8090 CLASSIC_PORT=8091 docker compose up -d
+# puis : bin/scenario.sh http://localhost:8090
 bin/scenario.sh               # mode worker
 bin/scenario.sh http://localhost:8081   # mode classique
 ```
