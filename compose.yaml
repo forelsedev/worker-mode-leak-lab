@@ -1,0 +1,16 @@
+# Deux fois la même appli : en mode worker (8080) et en mode classique (8081).
+services:
+  worker:
+    image: dunglas/frankenphp:php8.4
+    command: frankenphp php-server --listen :80 --root public --worker public/index.php,1
+    environment: { APP_ENV: prod, APP_DEBUG: "0" }
+    volumes: [".:/app"]
+    working_dir: /app
+    ports: ["8080:80"]
+  classic:
+    image: dunglas/frankenphp:php8.4
+    command: frankenphp php-server --listen :80 --root public
+    environment: { APP_ENV: prod, APP_DEBUG: "0" }
+    volumes: [".:/app"]
+    working_dir: /app
+    ports: ["8081:80"]
