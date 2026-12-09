@@ -1,12 +1,12 @@
 # Deux fois la même appli : en mode worker (8080) et en mode classique (8081).
 # Mode dev par défaut ; APP_ENV=prod APP_DEBUG=0 docker compose up -d pour la prod.
-# --watch : le worker redémarre tout seul quand src/, config/ ou .env change.
-# (pas le motif par défaut : il surveille aussi var/cache, réécrit en dev à chaque requête,
-# donc le worker redémarrerait à chaque requête et les fuites disparaîtraient)
+# Pas de --watch : après une modif du code, docker compose restart worker.
+# (le --watch par défaut surveille aussi var/cache, réécrit en dev à chaque requête :
+# le worker redémarrerait à chaque requête et les fuites disparaîtraient)
 services:
   worker:
     image: dunglas/frankenphp:php8.4
-    command: frankenphp php-server --listen :80 --root public --worker public/index.php,1 --watch "./src/**/*.php" --watch "./config/**/*.{php,yaml}" --watch "./.env*"
+    command: frankenphp php-server --listen :80 --root public --worker public/index.php,1
     environment:
       APP_ENV: ${APP_ENV:-dev}
       APP_DEBUG: ${APP_DEBUG:-1}
