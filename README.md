@@ -35,6 +35,8 @@ composer install
 docker compose up -d          # worker sur :8080, classique sur :8081
 # port déjà pris ? WORKER_PORT=8090 CLASSIC_PORT=8091 docker compose up -d
 # puis : bin/scenario.sh http://localhost:8090
+# mode dev par défaut, le worker redémarre quand src/, config/ ou .env change
+# mode prod : APP_ENV=prod APP_DEBUG=0 docker compose up -d
 bin/scenario.sh               # mode worker
 bin/scenario.sh http://localhost:8081   # mode classique
 ```
@@ -283,6 +285,11 @@ Time taken: 98.9036ms
 ```
 
 ## Ce que j'en retiens
+
+- **Attention au `--watch` par défaut en dev.** Le motif par défaut de FrankenPHP
+  surveille aussi `var/cache`, que Symfony réécrit en dev : le worker redémarre
+  à chaque requête et toutes les fuites disparaissent. D'où les motifs ciblés
+  (`src/`, `config/`, `.env`) dans `compose.yaml`.
 
 - **Activez le bundle.** Sans lui, Igor refuse le Deep Audit ; avec `--no-agent`
   il ne voyait que 5 fichiers de services et annonçait à tort un tag `kernel.reset`
